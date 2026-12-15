@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas & Happy New Year 2027</title>
+<meta name="claude:search" content="Kartu ucapan interaktif Natal dan Tahun Baru 2027 dengan pohon Natal animasi, Santa Claus terbang di kereta luncur, salju, musik Natal, countdown tahun baru, dan kembang api. Tampilan malam musim dingin berwarna midnight blue, emerald, dan emas.">
+<meta name="description" content="Merry Christmas & Happy New Year 2027 - kartu ucapan interaktif bertema Natal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Background layers -->
+<div id="sky" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<canvas id="cursorCanvas" aria-hidden="true"></canvas>
+<div class="ornament-tip" id="ornTip">Ornamen Natal</div>
+<div id="wishSky" aria-hidden="true"></div>
+
+<!-- Background music: YouTube embedded player (hidden), controlled via postMessage -->
+<iframe id="ytPlayer" title="Musik Natal" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="position:fixed;width:200px;height:120px;left:-400px;top:0;border:0;opacity:0;pointer-events:none" aria-hidden="true" tabindex="-1"></iframe>
+
+<!-- ============ 1. WELCOME SCREEN ============ -->
+<div id="welcome" role="dialog" aria-label="Pembuka kartu Natal">
+  <div class="welcome-tagline">A Magical Christmas Awaits You</div>
+  <h1 class="welcome-title">Merry Christmas</h1>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="envelope-card">
+        <small>FOR YOU</small>
+        Season's Greetings
+      </div>
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">★</div>
+    </div>
+  </div>
+  <button class="btn-open" id="openBtn" type="button">Open Christmas Card</button>
+</div>
+
+
+<!-- Top bar with music controls -->
+<div class="topbar" id="topbar">
+  <div class="brand">2027 · WINTER WONDERLAND</div>
+  <div class="music-panel" role="group" aria-label="Kontrol musik">
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Music ON/OFF" aria-pressed="false" title="Music ON/OFF">
+      <svg class="icon-note" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <input class="volume" id="volume" type="range" min="0" max="100" value="40" aria-label="Volume musik">
+  </div>
+</div>
+
+<main>
+
+<!-- ============ 2. HERO ============ -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">Magical Christmas Wonderland</div>
+      <h1>Merry Christmas</h1>
+      <div class="and">— AND —</div>
+      <div class="ny">Happy New Year <span>2027</span></div>
+    </div>
+
+    <div class="hero-scene" id="heroScene">
+      <div class="ground-glow"></div>
+
+      <!-- Tree -->
+      <div class="tree-glow"></div>
+      <div class="tree-wrap">
+        <svg class="tree-svg" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pohon Natal dengan lampu dan ornamen">
+          <defs>
+            <linearGradient id="treeG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1fa37a"/>
+              <stop offset="1" stop-color="#074a36"/>
+            </linearGradient>
+            <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff1bf"/>
+              <stop offset="1" stop-color="#b98233"/>
+            </linearGradient>
+            <radialGradient id="silverG" cx=".35" cy=".35" r=".7">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#8fa3b8"/>
+            </radialGradient>
+            <radialGradient id="redG" cx=".35" cy=".35" r=".7">
+              <stop offset="0" stop-color="#ff7a8a"/>
+              <stop offset="1" stop-color="#9d0d24"/>
+            </radialGradient>
+            <radialGradient id="starG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#fffbe0"/>
+              <stop offset="1" stop-color="#f5c96a"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Trunk -->
+          <rect x="182" y="430" width="36" height="48" rx="4" fill="#5a3418"/>
+          <rect x="182" y="430" width="36" height="8" fill="#7a4a22"/>
+
+          <!-- Tree layers -->
+          <path d="M200 40 L290 150 L250 150 L330 250 L270 250 L370 370 L30 370 L130 250 L70 250 L150 150 L110 150 Z" fill="url(#treeG)"/>
+          <path d="M200 40 L290 150 L250 150 L330 250 L270 250 L370 370 L30 370 L130 250 L70 250 L150 150 L110 150 Z" fill="none" stroke="rgba(245,201,106,.25)" stroke-width="2"/>
+          <!-- Branch shading -->
+          <path d="M200 90 L240 150 L160 150 Z" fill="rgba(0,0,0,.12)"/>
+          <path d="M200 200 L260 250 L140 250 Z" fill="rgba(0,0,0,.12)"/>
+          <path d="M200 300 L320 370 L80 370 Z" fill="rgba(0,0,0,.1)"/>
+
+          <!-- Snow on branches -->
+          <g class="snow-pile" fill="#ffffff" opacity=".9">
+            <path d="M120 152 q10 -8 20 0 q10 -6 20 0 q10 -8 20 0 q10 -6 20 0 q10 -8 20 0 L240 158 q-60 8 -120 0 z"/>
+            <path d="M80 252 q12 -8 24 0 q12 -6 24 0 q12 -8 24 0 q12 -6 24 0 q12 -8 24 0 L300 258 q-110 8 -220 0 z"/>
+            <path d="M40 372 q15 -10 30 0 q15 -8 30 0 q15 -10 30 0 q15 -8 30 0 q15 -10 30 0 q15 -8 30 0 q15 -10 30 0 q15 -8 30 0 q15 -10 30 0 L360 380 q-160 10 -320 0 z"/>
+          </g>
+
+          <!-- Garland swag -->
+          <path d="M120 200 Q200 240 280 200" fill="none" stroke="#d4a64a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <path d="M90 320 Q200 360 310 320" fill="none" stroke="#d4a64a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+          <!-- Lights (blinking) -->
+          <g>
+            <circle class="bulb" cx="200" cy="100" r="4" fill="#ff5a6e" style="--bd:2.1s;--bdelay:0s;color:#ff5a6e"/>
+            <circle class="bulb" cx="168" cy="140" r="4" fill="#ffe27a" style="--bd:2.8s;--bdelay:.4s;color:#ffe27a"/>
+            <circle class="bulb" cx="236" cy="142" r="4" fill="#7ee0ff" style="--bd:2.4s;--bdelay:.9s;color:#7ee0ff"/>
+            <circle class="bulb" cx="150" cy="200" r="4" fill="#ff9f5a" style="--bd:3s;--bdelay:.2s;color:#ff9f5a"/>
+            <circle class="bulb" cx="252" cy="206" r="4" fill="#ff5a6e" style="--bd:2.3s;--bdelay:1.1s;color:#ff5a6e"/>
+            <circle class="bulb" cx="200" cy="200" r="4" fill="#ffe27a" style="--bd:2.6s;--bdelay:.6s;color:#ffe27a"/>
+            <circle class="bulb" cx="112" cy="262" r="4" fill="#7ee0ff" style="--bd:2.9s;--bdelay:.3s;color:#7ee0ff"/>
+            <circle class="bulb" cx="172" cy="260" r="4" fill="#ff5a6e" style="--bd:2.2s;--bdelay:1.4s;color:#ff5a6e"/>
+            <circle class="bulb" cx="230" cy="262" r="4" fill="#ffe27a" style="--bd:2.7s;--bdelay:.7s;color:#ffe27a"/>
+            <circle class="bulb" cx="290" cy="264" r="4" fill="#ff9f5a" style="--bd:3.1s;--bdelay:.5s;color:#ff9f5a"/>
+            <circle class="bulb" cx="90" cy="330" r="4" fill="#ffe27a" style="--bd:2.5s;--bdelay:1s;color:#ffe27a"/>
+            <circle class="bulb" cx="150" cy="332" r="4" fill="#ff5a6e" style="--bd:2.8s;--bdelay:.2s;color:#ff5a6e"/>
+            <circle class="bulb" cx="200" cy="330" r="4" fill="#7ee0ff" style="--bd:2.3s;--bdelay:1.2s;color:#7ee0ff"/>
+            <circle class="bulb" cx="256" cy="334" r="4" fill="#ffe27a" style="--bd:2.6s;--bdelay:.8s;color:#ffe27a"/>
+            <circle class="bulb" cx="314" cy="332" r="4" fill="#ff5a6e" style="--bd:3s;--bdelay:.4s;color:#ff5a6e"/>
+            <circle class="bulb" cx="60" cy="362" r="4" fill="#7ee0ff" style="--bd:2.4s;--bdelay:.9s;color:#7ee0ff"/>
+            <circle class="bulb" cx="130" cy="366" r="4" fill="#ffe27a" style="--bd:2.9s;--bdelay:.1s;color:#ffe27a"/>
+            <circle class="bulb" cx="200" cy="364" r="4" fill="#ff9f5a" style="--bd:2.2s;--bdelay:1.3s;color:#ff9f5a"/>
+            <circle class="bulb" cx="270" cy="366" r="4" fill="#ff5a6e" style="--bd:2.7s;--bdelay:.6s;color:#ff5a6e"/>
+            <circle class="bulb" cx="340" cy="362" r="4" fill="#ffe27a" style="--bd:2.5s;--bdelay:.3s;color:#ffe27a"/>
+          </g>
+
+          <!-- Ornaments -->
+          <g>
+            <circle class="ornament" cx="150" cy="180" r="9" fill="url(#goldG)"/>
+            <circle class="ornament" cx="250" cy="180" r="9" fill="url(#redG)"/>
+            <circle class="ornament" cx="200" cy="240" r="10" fill="url(#silverG)"/>
+            <circle class="ornament" cx="110" cy="300" r="10" fill="url(#redG)"/>
+            <circle class="ornament" cx="290" cy="300" r="10" fill="url(#goldG)"/>
+            <circle class="ornament" cx="200" cy="300" r="11" fill="url(#goldG)"/>
+            <circle class="ornament" cx="150" cy="350" r="10" fill="url(#silverG)"/>
+            <circle class="ornament" cx="250" cy="350" r="10" fill="url(#goldG)"/>
+            <circle class="ornament" cx="65" cy="350" r="9" fill="url(#redG)"/>
+            <circle class="ornament" cx="335" cy="350" r="9" fill="url(#silverG)"/>
+          </g>
+
+          <!-- Star top -->
+          <g class="star-top">
+            <path d="M200 6 L212 34 L242 36 L218 54 L226 84 L200 66 L174 84 L182 54 L158 36 L188 34 Z" fill="url(#starG)" stroke="#fff3b0" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Gifts -->
+      <svg style="position:absolute;left:8%;bottom:2%;width:26%;" viewBox="0 0 120 90" class="gift" aria-hidden="true">
+        <rect x="8" y="30" width="104" height="56" rx="4" fill="#c8102e"/>
+        <rect x="52" y="30" width="16" height="56" fill="#f5c96a"/>
+        <rect x="8" y="30" width="104" height="10" fill="#e33a4f"/>
+        <path d="M60 30 q-16 -22 -30 -10 q-6 8 14 10 z" fill="#f5c96a"/>
+        <path d="M60 30 q16 -22 30 -10 q6 8 -14 10 z" fill="#f5c96a"/>
+      </svg>
+      <svg style="position:absolute;right:8%;bottom:1%;width:20%;" viewBox="0 0 120 90" class="gift" aria-hidden="true">
+        <rect x="10" y="40" width="100" height="46" rx="4" fill="#0f6b4e"/>
+        <rect x="54" y="40" width="12" height="46" fill="#ffe7a8"/>
+        <rect x="10" y="40" width="100" height="8" fill="#14a07a"/>
+        <path d="M60 40 q-14 -16 -26 -8 q-4 6 12 8 z" fill="#ffe7a8"/>
+        <path d="M60 40 q14 -16 26 -8 q4 6 -12 8 z" fill="#ffe7a8"/>
+      </svg>
+      <svg style="position:absolute;left:36%;bottom:0;width:15%;" viewBox="0 0 100 80" class="gift" aria-hidden="true">
+        <rect x="6" y="26" width="88" height="50" rx="4" fill="#d9e2ec"/>
+        <rect x="42" y="26" width="16" height="50" fill="#c8102e"/>
+        <rect x="6" y="26" width="88" height="8" fill="#eef4fa"/>
+        <circle cx="50" cy="22" r="10" fill="#c8102e"/>
+      </svg>
+
+      <!-- Santa + sleigh + reindeer -->
+      <div id="santaLane" aria-hidden="true">
+        <div class="santa-rig" id="santaRig">
+          <svg class="santa-svg" viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+            <!-- Reindeer (3) -->
+            <g class="santa-bob">
+              <!-- Reindeer 1 (back) -->
+              <g transform="translate(0,20) scale(.82)">
+                <ellipse cx="60" cy="60" rx="34" ry="18" fill="#8b5a2b"/>
+                <ellipse cx="90" cy="50" rx="14" ry="11" fill="#9a6633"/>
+                <circle cx="100" cy="42" r="3" fill="#ff4d5e"/>
+                <path d="M92 40 Q84 22 92 14 M96 40 Q104 24 110 18" stroke="#5a3418" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g class="reindeer-legs">
+                  <rect x="44" y="72" width="4" height="22" rx="2" fill="#5a3418"/>
+                  <rect x="60" y="72" width="4" height="24" rx="2" fill="#5a3418"/>
+                  <rect x="72" y="72" width="4" height="22" rx="2" fill="#5a3418"/>
+                </g>
+              </g>
+              <!-- Reindeer 2 (middle) -->
+              <g transform="translate(-42,-4) scale(.9)">
+                <ellipse cx="60" cy="60" rx="34" ry="18" fill="#a06c36"/>
+                <ellipse cx="90" cy="50" rx="14" ry="11" fill="#b07a40"/>
+                <circle cx="100" cy="42" r="3" fill="#ff4d5e"/>
+                <path d="M92 40 Q84 22 92 14 M96 40 Q104 24 110 18" stroke="#5a3418" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g class="reindeer-legs" style="animation-delay:.15s">
+                  <rect x="44" y="72" width="4" height="22" rx="2" fill="#5a3418"/>
+                  <rect x="60" y="72" width="4" height="24" rx="2" fill="#5a3418"/>
+                  <rect x="72" y="72" width="4" height="22" rx="2" fill="#5a3418"/>
+                </g>
+              </g>
+              <!-- Reindeer 3 (front, lead) -->
+              <g transform="translate(-84,-10) scale(1)">
+                <ellipse cx="60" cy="60" rx="34" ry="18" fill="#8b5a2b"/>
+                <ellipse cx="90" cy="50" rx="14" ry="11" fill="#9a6633"/>
+                <circle cx="100" cy="42" r="3.4" fill="#ff4d5e" style="filter:drop-shadow(0 0 4px #ff4d5e)"/>
+                <path d="M92 40 Q84 22 92 14 M96 40 Q104 24 110 18" stroke="#5a3418" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g class="reindeer-legs" style="animation-delay:.3s">
+                  <rect x="44" y="72" width="4" height="22" rx="2" fill="#5a3418"/>
+                  <rect x="60" y="72" width="4" height="24" rx="2" fill="#5a3418"/>
+                  <rect x="72" y="72" width="4" height="22" rx="2" fill="#5a3418"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Reins -->
+            <path d="M-6 66 Q40 66 62 78" fill="none" stroke="#c9a46a" stroke-width="1.5" opacity=".8"/>
+
+            <!-- Sleigh -->
+            <g transform="translate(62,40)">
+              <path d="M0 40 Q6 70 40 74 L150 74 Q178 70 184 40 L170 40 Q160 60 140 62 L40 62 Q18 58 14 40 Z" fill="#c8102e"/>
+              <path d="M10 40 L184 40 L178 48 L16 48 Z" fill="#f5c96a"/>
+              <path d="M6 84 Q96 96 190 84" fill="none" stroke="#f5c96a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M30 40 Q58 26 90 36" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+            </g>
+
+            <!-- Santa -->
+            <g class="santa-bob" transform="translate(100,6)">
+              <!-- Body -->
+              <path d="M16 46 Q30 16 62 18 Q82 22 88 46 L88 62 L16 62 Z" fill="#c8102e"/>
+              <rect x="14" y="56" width="78" height="10" rx="3" fill="#1a1a1a"/>
+              <rect x="50" y="56" width="10" height="10" fill="#f5c96a"/>
+              <!-- Beard -->
+              <path d="M36 42 Q52 66 68 42 Q66 60 52 66 Q38 60 36 42 Z" fill="#fffdf7"/>
+              <!-- Face -->
+              <circle cx="52" cy="36" r="11" fill="#f7c9a4"/>
+              <!-- Hat -->
+              <path d="M40 30 Q52 -6 74 24 Z" fill="#c8102e"/>
+              <rect x="38" y="24" width="40" height="8" rx="4" fill="#fffdf7"/>
+              <circle cx="78" cy="22" r="6" fill="#fffdf7"/>
+              <!-- Eyes & cheeks -->
+              <circle cx="48" cy="34" r="1.6" fill="#1a1a1a"/>
+              <circle cx="58" cy="34" r="1.6" fill="#1a1a1a"/>
+              <circle cx="44" cy="40" r="2.5" fill="#ff8fa0" opacity=".6"/>
+              <circle cx="62" cy="40" r="2.5" fill="#ff8fa0" opacity=".6"/>
+              <!-- Waving arm -->
+              <g class="santa-wave">
+                <rect x="84" y="28" width="8" height="26" rx="4" fill="#c8102e"/>
+                <circle cx="88" cy="26" r="5" fill="#f7c9a4"/>
+              </g>
+              <!-- Other arm holding reins -->
+              <rect x="10" y="40" width="7" height="22" rx="3" fill="#c8102e"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="scroll-hint">SCROLL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CHRISTMAS WISHES ============ -->
+<section id="wishes" class="reveal">
+  <div class="card">
+    <h2 class="section-title">Christmas Wishes</h2>
+    <p class="wish-text" data-reveal>May this Christmas bring warmth, happiness, and endless blessings into your life.</p>
+    <p class="wish-text" data-reveal>May the New Year 2027 be filled with new hopes, beautiful memories, success, and countless opportunities.</p>
+    <p class="wish-text hl" data-reveal>Wishing you a magical Christmas and a wonderful New Year!</p>
+    <button class="btn-wish" id="wishBtn" type="button">Make a Wish</button>
+    <div class="wish-msg" id="wishMsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 3b. HARAPAN GRUP ============ -->
+<section id="harapan" class="reveal">
+  <div class="card form-card">
+    <h2 class="section-title">Tulis Harapanmu</h2>
+    <p class="form-sub">Harapanmu akan terbang melintasi langit Natal dan bisa dilihat oleh semua anggota grup.</p>
+    <form id="wishForm" class="wish-form" autocomplete="off">
+      <label>Nama
+        <input id="wName" type="text" maxlength="30" required placeholder="Nama kamu">
+      </label>
+      <label>Harapan untuk 2027
+        <textarea id="wText" maxlength="140" rows="3" required placeholder="Tulis harapanmu di sini..."></textarea>
+      </label>
+      <div class="swatch-row" role="group" aria-label="Warna harapan">
+        <span class="swatch-label">Warna</span>
+        <button type="button" class="swatch" data-c="#f5c96a" style="--c:#f5c96a" aria-pressed="true" aria-label="Emas"></button>
+        <button type="button" class="swatch" data-c="#ff5a6e" style="--c:#ff5a6e" aria-pressed="false" aria-label="Merah"></button>
+        <button type="button" class="swatch" data-c="#7ee0ff" style="--c:#7ee0ff" aria-pressed="false" aria-label="Biru es"></button>
+        <button type="button" class="swatch" data-c="#5fd6a8" style="--c:#5fd6a8" aria-pressed="false" aria-label="Hijau"></button>
+      </div>
+      <button type="submit" class="btn-wish" id="wSubmit">Kirim Harapan</button>
+      <div class="form-status" id="wStatus" aria-live="polite"></div>
+    </form>
+    <p class="form-note" id="wNote">Menghubungkan ke papan harapan…</p>
+  </div>
+</section>
+
+<!-- ============ 3c. DAFTAR SEMUA HARAPAN ============ -->
+<section id="daftar-harapan" class="reveal">
+  <div class="card form-card">
+    <h2 class="section-title">Semua Harapan</h2>
+    <p class="form-note" id="wishListCount">Memuat harapan…</p>
+    <div class="wish-list" id="wishList"></div>
+  </div>
+</section>
+
+<!-- ============ 4. NEW YEAR COUNTDOWN ============ -->
+<section id="countdown" class="reveal">
+  <div class="wrap">
+    <div class="cd-title">Countdown to the New Year</div>
+    <div class="cd-year">2027</div>
+    <div class="cd-grid" id="cdGrid">
+      <div class="cd-box"><span class="cd-num" data-unit="days">00</span><span class="cd-label">Days</span></div>
+      <div class="cd-box"><span class="cd-num" data-unit="hours">00</span><span class="cd-label">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" data-unit="minutes">00</span><span class="cd-label">Minutes</span></div>
+      <div class="cd-box"><span class="cd-num" data-unit="seconds">00</span><span class="cd-label">Seconds</span></div>
+    </div>
+    <div class="cd-done" id="cdDone">Happy New Year 2027!</div>
+  </div>
+</section>
+
+<!-- ============ 5. ALBUM KENANGAN ============ -->
+<section id="album" class="reveal">
+  <div class="album-wrap">
+    <div class="section-title">Album Kenangan</div>
+    <div class="album-viewport" id="albumViewport">
+      <div class="album-track" id="albumTrack"></div>
+    </div>
+    <div class="album-controls">
+      <button class="album-nav" id="albumPrev" type="button" aria-label="Foto sebelumnya">&#10094;</button>
+      <div class="album-dots" id="albumDots"></div>
+      <button class="album-nav" id="albumNext" type="button" aria-label="Foto berikutnya">&#10095;</button>
+    </div>
+    <label class="album-upload" id="albumUploadWrap" hidden>Tambah Foto
+      <input id="albumFile" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0">
+    </label>
+    <div class="form-status" id="albumStatus" aria-live="polite"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 6. FOOTER ============ -->
+<footer>
+  <div class="footer-line">Made with Love &amp; Christmas Magic</div>
+  <div class="footer-sub">Merry Christmas · Happy New Year 2027</div>
+</footer>
+
+<script src="local-shim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
